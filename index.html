@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rechazo Social · Test 1 UNED</title>
+<title>Rechazo social · Test 1 UNED</title>
 
 <style>
 :root{
@@ -115,7 +115,6 @@ button.secondary{
 
 <div class="mainCard">
   <div id="test"></div>
-
   <div class="summary" id="resumen" style="display:none"></div>
 </div>
 
@@ -125,134 +124,44 @@ button.secondary{
 <script>
 
 const preguntas = [
-{
-id:1,
-p:"La necesidad de pertenencia se considera:",
-o:[
-"Un rasgo secundario del ser humano",
-"Una necesidad básica",
-"Una emoción puntual",
-"Un comportamiento aprendido"
-],
-r:1,
-e:"Baumeister y Leary la consideran una motivación básica."
-},
-{
-id:2,
-p:"El rechazo social implica principalmente:",
-o:[
-"La ausencia de emociones",
-"La ruptura o amenaza de vínculos sociales",
-"Un proceso biológico exclusivamente",
-"Una conducta individual aislada"
-],
-r:1,
-e:"El rechazo afecta a la pertenencia y vínculos."
-},
-{
-id:3,
-p:"El valor relacional hace referencia a:",
-o:[
-"El valor económico de una persona",
-"Cómo creemos que otros nos valoran",
-"La autoestima estable",
-"La inteligencia social"
-],
-r:1,
-e:"Es la percepción del valor que otros nos otorgan."
-},
-{
-id:4,
-p:"Una consecuencia emocional del rechazo es:",
-o:[
-"Aumento del rendimiento",
-"Entumecimiento emocional",
-"Mayor memoria",
-"Mayor motivación"
-],
-r:1,
-e:"Se ha estudiado el entumecimiento emocional."
-},
-{
-id:5,
-p:"Una reacción conductual frecuente ante el rechazo es:",
-o:[
-"Siempre prosocial",
-"Evitación o agresión",
-"Neutralidad",
-"Ninguna reacción"
-],
-r:1,
-e:"Puede haber evitación o conducta antisocial."
-},
-{
-id:6,
-p:"La autorregulación se ve afectada porque:",
-o:[
-"Aumenta la atención",
-"Se debilita el control de impulsos",
-"Mejora la memoria",
-"No cambia"
-],
-r:1,
-e:"El rechazo reduce la capacidad autorreguladora."
-},
-{
-id:7,
-p:"El rechazo social afecta a:",
-o:[
-"Solo emociones",
-"Emociones, cognición y conducta",
-"Solo conducta",
-"Solo cognición"
-],
-r:1,
-e:"Impacta en múltiples niveles."
-},
-{
-id:8,
-p:"La exclusión social en experimentos suele medirse mediante:",
-o:[
-"Entrevistas clínicas",
-"Paradigmas experimentales",
-"Observación natural",
-"Encuestas económicas"
-],
-r:1,
-e:"Se usan paradigmas controlados."
-},
-{
-id:9,
-p:"El rechazo puede disminuir:",
-o:[
-"La memoria autobiográfica",
-"El rendimiento cognitivo",
-"La percepción visual",
-"El lenguaje"
-],
-r:1,
-e:"Se reduce el rendimiento en tareas cognitivas."
-},
-{
-id:10,
-p:"La percepción subjetiva del rechazo implica:",
-o:[
-"Hechos objetivos únicamente",
-"Interpretación personal",
-"Datos biológicos",
-"Conductas automáticas"
-],
-r:1,
-e:"El rechazo depende de la interpretación."
-}
+{ id:1, p:"La necesidad de pertenencia se considera:", o:["Un rasgo secundario","Una necesidad básica","Una emoción puntual","Un hábito aprendido"], r:1, e:"Es una motivación básica."},
+{ id:2, p:"El rechazo social implica:", o:["Ausencia emocional","Amenaza a vínculos","Proceso biológico","Conducta aislada"], r:1, e:"Amenaza a la pertenencia."},
+{ id:3, p:"El valor relacional es:", o:["Valor económico","Percepción de valoración por otros","Inteligencia social","Autoestima fija"], r:1, e:"Cómo creemos que nos valoran."},
+{ id:4, p:"El rechazo social puede provocar:", o:["Mayor memoria","Entumecimiento emocional","Más concentración","Neutralidad"], r:1, e:"Disminuye la respuesta emocional."},
+{ id:5, p:"Una reacción conductual frecuente es:", o:["Siempre ayuda","Evitación o agresión","Neutralidad","Reflexión"], r:1, e:"Puede haber evitación o agresión."},
+{ id:6, p:"La autorregulación tras rechazo:", o:["Mejora","Se debilita","Se mantiene","Desaparece"], r:1, e:"Se reduce el control de impulsos."},
+{ id:7, p:"El rechazo afecta a:", o:["Solo emoción","Solo conducta","Emoción, cognición y conducta","Nada"], r:2, e:"Afecta a múltiples sistemas."},
+{ id:8, p:"El rechazo social es difícil de definir porque:", o:["No existe","Hay términos similares","Es biológico","Es universal"], r:1, e:"Se confunde con otros términos."},
+{ id:9, p:"El rechazo percibido es:", o:["Objetivo","Subjetivo","Biológico","Fijo"], r:1, e:"Depende de interpretación."},
+{ id:10, p:"El rechazo puede afectar al rendimiento:", o:["Mejorándolo","Disminuyéndolo","Sin efecto","Solo emocional"], r:1, e:"Reduce rendimiento."},
+{ id:11, p:"El entumecimiento emocional implica:", o:["Más emoción","Menos emoción","Más empatía","Más control"], r:1, e:"Reduce respuesta emocional."},
+{ id:12, p:"El rechazo social activa:", o:["Procesos irrelevantes","Procesos psicológicos clave","Solo memoria","Nada"], r:1, e:"Activa procesos importantes."},
+{ id:13, p:"El rechazo puede generar:", o:["Solo tristeza","Diversas respuestas","Solo agresión","Solo pasividad"], r:1, e:"Las respuestas varían."},
+{ id:14, p:"Una consecuencia cognitiva es:", o:["Más memoria","Menor rendimiento","Mayor inteligencia","Ninguna"], r:1, e:"Afecta al procesamiento."},
+{ id:15, p:"El rechazo social se estudia mediante:", o:["Solo entrevistas","Experimentos","Solo teoría","Encuestas económicas"], r:1, e:"Se usan experimentos."},
+{ id:16, p:"La exclusión social es:", o:["Igual que rechazo","Un tipo de rechazo","Una emoción","Una conducta biológica"], r:1, e:"Forma específica de rechazo."},
+{ id:17, p:"El rechazo afecta a:", o:["Solo adultos","Solo niños","A todas las edades","A nadie"], r:2, e:"Es universal."},
+{ id:18, p:"El rechazo suele percibirse como:", o:["Irrelevante","Amenaza","Beneficio","Neutral"], r:1, e:"Amenaza a pertenencia."},
+{ id:19, p:"La percepción del rechazo depende de:", o:["Datos objetivos","Interpretación personal","Edad","Sexo"], r:1, e:"Es subjetiva."},
+{ id:20, p:"El rechazo social puede generar:", o:["Aumento cognitivo","Déficit cognitivo","Neutralidad","Alegría"], r:1, e:"Reduce rendimiento."},
+{ id:21, p:"La autorregulación implica:", o:["Control de impulsos","Memoria","Emoción","Lenguaje"], r:0, e:"Control conductual."},
+{ id:22, p:"Tras rechazo, la conducta puede ser:", o:["Siempre prosocial","Agresiva o evitativa","Neutral","Inexistente"], r:1, e:"Puede ser negativa."},
+{ id:23, p:"El rechazo afecta a la atención:", o:["Aumentándola","Disminuyéndola","No afecta","Solo memoria"], r:1, e:"Reduce atención."},
+{ id:24, p:"El rechazo social es:", o:["Solo biológico","Psicosocial","Solo emocional","Solo conductual"], r:1, e:"Es psicosocial."},
+{ id:25, p:"Una reacción emocional típica es:", o:["Alegría","Malestar o vacío","Euforia","Neutralidad"], r:1, e:"Puede ser malestar."},
+{ id:26, p:"El rechazo puede disminuir:", o:["Autoestima","Memoria total","Visión","Lenguaje"], r:0, e:"Afecta autoestima."},
+{ id:27, p:"El valor relacional influye en:", o:["Percepción social","Visión","Oído","Movimiento"], r:0, e:"Influye en percepción social."},
+{ id:28, p:"El rechazo social puede llevar a:", o:["Más conexión","Aislamiento","Neutralidad","Aprendizaje"], r:1, e:"Puede generar aislamiento."},
+{ id:29, p:"El rechazo afecta al control:", o:["Motor","Emocional y conductual","Visual","Auditivo"], r:1, e:"Afecta control conductual."},
+{ id:30, p:"El rechazo social se asocia a:", o:["Mayor bienestar","Menor bienestar","Neutralidad","Alegría"], r:1, e:"Reduce bienestar."}
 ];
 
 let modo="full";
-let erroresGuardados=JSON.parse(localStorage.getItem("errores1")||"[]");
+let errores=JSON.parse(localStorage.getItem("errores1")||"[]");
 
 function render(){
 let lista=modo==="errores"
-? preguntas.filter(q=>erroresGuardados.includes(q.id))
+? preguntas.filter(q=>errores.includes(q.id))
 : preguntas;
 
 document.getElementById("test").innerHTML=lista.map(q=>`
@@ -270,7 +179,7 @@ ${q.o.map((op,i)=>`
 
 function corregir(){
 let correct=0,wrong=0,answered=0;
-let nuevosErrores=[];
+let nuevos=[];
 
 preguntas.forEach(q=>{
 let sel=document.querySelector(`input[name=q${q.id}]:checked`);
@@ -290,15 +199,15 @@ fb.classList.add("ok");
 fb.innerHTML="Correcta. "+q.e;
 }else{
 wrong++;
-nuevosErrores.push(q.id);
+nuevos.push(q.id);
 box.classList.add("incorrect");
 fb.classList.add("bad");
 fb.innerHTML="Incorrecta. "+q.e;
 }
 });
 
-erroresGuardados=[...new Set([...erroresGuardados,...nuevosErrores])];
-localStorage.setItem("errores1",JSON.stringify(erroresGuardados));
+errores=[...new Set([...errores,...nuevos])];
+localStorage.setItem("errores1",JSON.stringify(errores));
 
 document.getElementById("answered").textContent=answered;
 document.getElementById("correct").textContent=correct;
@@ -306,20 +215,12 @@ document.getElementById("wrong").textContent=wrong;
 document.getElementById("progress").style.width=(answered/preguntas.length*100)+"%";
 
 document.getElementById("resumen").style.display="block";
-document.getElementById("resumen").innerHTML=`
-Aciertos: ${correct} | Errores: ${wrong}<br>
-Puntuación: ${(correct - wrong*0.33).toFixed(2)}
-`;
+document.getElementById("resumen").innerHTML=
+`Aciertos: ${correct} | Errores: ${wrong}<br>Puntuación: ${(correct - wrong*0.33).toFixed(2)}`;
 }
 
-function modoErrores(){
-modo="errores";
-render();
-}
-function modoCompleto(){
-modo="full";
-render();
-}
+function modoErrores(){modo="errores";render();}
+function modoCompleto(){modo="full";render();}
 
 render();
 
